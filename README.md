@@ -9,7 +9,7 @@ conventional, Joseph form, and square root (array form, own QR). Everything is i
 | `00_implementation.ipynb` | all our code: own Householder QR, Cholesky, triangular solves; conventional, Joseph-form and square-root KF; constant-velocity model; synthetic data. The other notebooks load it with `%run` |
 | `01_correctness.ipynb` | checks on small data with known answers; agreement with a library-only filter (criterion (i)) |
 | `02_qr_vs_numpy.ipynb` | own QR vs `numpy.linalg.qr` (LAPACK): accuracy vs condition number, runtime vs size; time per filter step |
-| `03_float32_prediction.ipynb` | the float32 prediction check (covariance error vs rho); draws the figures of interim report 2 |
+| `03_float32_prediction.ipynb` | the float32 prediction check: covariance error (full P and position block) vs rho; draws the figures of interim report 2 |
 | `04_edge_resources.ipynb` | time, RAM and storage of the three filters in float32 and float64, against the limits of the target edge device; draws `edge_resources` |
 
 ## Install
