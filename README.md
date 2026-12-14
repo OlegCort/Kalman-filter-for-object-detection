@@ -10,6 +10,7 @@ conventional, Joseph form, and square root (array form, own QR). Everything is i
 | `01_correctness.ipynb` | checks on small data with known answers; agreement with a library-only filter (criterion (i)) |
 | `02_qr_vs_numpy.ipynb` | own QR vs `numpy.linalg.qr` (LAPACK): accuracy vs condition number, runtime vs size; time per filter step |
 | `03_float32_prediction.ipynb` | the float32 prediction check (covariance error vs rho); draws Fig. 1 of interim report 2 |
+| `04_demo_video.ipynb` | demonstration: the square-root KF tracks a target in drone video through missed detections; renders videos to `output/demo/` |
 
 ## Install
 
@@ -17,6 +18,7 @@ Python 3.9+ and
 
 ```bash
 pip install numpy matplotlib jupyter
+pip install Pillow         # only for the demo video, which also needs the ffmpeg binary
 ```
 
 ## Run
@@ -40,3 +42,10 @@ jupyter nbconvert --to notebook --execute --inplace 03_float32_prediction.ipynb
 
 Takes about 20 s. All random data come from fixed seeds (`numpy.random.default_rng(seed)`), so panels (a) and
 (c) are reproduced exactly; panel (b) shows wall-clock times and depends on the machine.
+
+## Demo video
+
+`04_demo_video.ipynb` needs the VisDrone validation sets, which are too large for the repository. Download
+`VisDrone2019-SOT-val` (Task 3) and `VisDrone2019-MOT-val` (Task 4) from the
+[VisDrone-Dataset page](https://github.com/VisDrone/VisDrone-Dataset) and unpack them next to this folder.
+Running the notebook takes about a minute and writes two videos, error plots and still frames to `output/demo/`.
