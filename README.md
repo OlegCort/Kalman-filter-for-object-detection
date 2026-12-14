@@ -9,7 +9,7 @@ conventional, Joseph form, and square root (array form, own QR). Everything is i
 | `00_implementation.ipynb` | all our code: own Householder QR, Cholesky, triangular solves; conventional, Joseph-form and square-root KF; constant-velocity model; synthetic data. The other notebooks load it with `%run` |
 | `01_correctness.ipynb` | checks on small data with known answers; agreement with a library-only filter (criterion (i)) |
 | `02_qr_vs_numpy.ipynb` | own QR vs `numpy.linalg.qr` (LAPACK): accuracy vs condition number, runtime vs size; time per filter step |
-| `03_float32_prediction.ipynb` | the float32 prediction check: covariance error (full P and position block) vs rho; draws the figures of interim report 2 |
+| `03_float32_prediction.ipynb` | the float32 prediction check: covariance error (full P and position block) vs rho and vs condition number; draws the figures of interim report 2 |
 | `04_edge_resources.ipynb` | time, RAM and storage of the three filters in float32 and float64, against the limits of the target edge device; draws `edge_resources` |
 
 ## Install
@@ -50,8 +50,8 @@ still save their figures to `output/pdf/` and `output/png/`. On macOS, IPython m
 
 ## Reproduce the figures of interim report 2
 
-The last section of `03_float32_prediction.ipynb` draws three separate figures, `qr_accuracy`, `qr_runtime` and
-`float32_cov_error`, and writes each as a PDF to `output/pdf/` and as a PNG to `output/png/`.
+The last section of `03_float32_prediction.ipynb` draws four separate figures, `qr_accuracy`, `qr_runtime`,
+`float32_cov_error` and `cov_error_vs_kappa` (both for the position block of P), and writes each as a PDF to `output/pdf/` and as a PNG to `output/png/`.
 
 ```bash
 jupyter nbconvert --to notebook --execute --inplace 03_float32_prediction.ipynb
