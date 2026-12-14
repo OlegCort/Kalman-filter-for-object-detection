@@ -10,6 +10,7 @@ conventional, Joseph form, and square root (array form, own QR). Everything is i
 | `01_correctness.ipynb` | checks on small data with known answers; agreement with a library-only filter (criterion (i)) |
 | `02_qr_vs_numpy.ipynb` | own QR vs `numpy.linalg.qr` (LAPACK): accuracy vs condition number, runtime vs size; time per filter step |
 | `03_float32_prediction.ipynb` | the float32 prediction check (covariance error vs rho); draws the figures of interim report 2 |
+| `04_edge_resources.ipynb` | time, RAM and storage of the three filters in float32 and float64, against the limits of the target edge device; draws `edge_resources` |
 
 ## Install
 
@@ -24,7 +25,7 @@ pip install numpy matplotlib jupyter
 Open the notebooks in Jupyter and run all cells, or run them all from the command line:
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace 01_correctness.ipynb 02_qr_vs_numpy.ipynb 03_float32_prediction.ipynb
+jupyter nbconvert --to notebook --execute --inplace 01_correctness.ipynb 02_qr_vs_numpy.ipynb 03_float32_prediction.ipynb 04_edge_resources.ipynb
 ```
 
 The notebooks are saved with their outputs, so they can also be read without running them. Together they print
@@ -40,11 +41,12 @@ pip install numpy matplotlib ipython nbformat
 ipython 01_correctness.ipynb
 ipython 02_qr_vs_numpy.ipynb
 ipython 03_float32_prediction.ipynb
+ipython 04_edge_resources.ipynb
 ```
 
 Each command runs all code cells of the notebook in order and prints the results in the terminal. It does not
-change the notebook file. Plots are not displayed, but `03_float32_prediction.ipynb` still saves the report figures
-to `output/pdf/` and `output/png/`. On macOS, IPython may print a message about an "event loop hook"; it is harmless.
+change the notebook file. Plots are not displayed, but `03_float32_prediction.ipynb` and `04_edge_resources.ipynb`
+still save their figures to `output/pdf/` and `output/png/`. On macOS, IPython may print a message about an "event loop hook"; it is harmless.
 
 ## Reproduce the figures of interim report 2
 
@@ -58,3 +60,10 @@ jupyter nbconvert --to notebook --execute --inplace 03_float32_prediction.ipynb
 Takes about 20 s. All random data come from fixed seeds (`numpy.random.default_rng(seed)`), so the accuracy and
 covariance-error figures are the same on every run, up to rounding differences between NumPy/BLAS builds; the
 runtime figure shows wall-clock times and depends on the machine.
+
+## Edge-device resources
+
+`04_edge_resources.ipynb` measures, for each filter in float32 and float64, the time per filter step, the RAM per
+tracked object and the size of the code, and draws them against the approximate limits of the target device
+(2–4 ARM cores at about 1–1.5 GHz, 256 MB – 1 GB RAM, 8–32 MB onboard flash) in `output/pdf/edge_resources.pdf`
+and `output/png/edge_resources.png`. It measures on the machine it runs on, not on the device.
