@@ -12,7 +12,7 @@ conventional, Joseph form, and square root (array form, own QR). Everything is i
 | `03_float32_prediction.ipynb` | the float32 prediction check: covariance error (full P and position block) vs rho and vs condition number, symmetry error, NEES; draws the figures of interim report 2 |
 | `04_edge_resources.ipynb` | time, RAM and storage of the three filters in float32 and float64, against the limits of the target edge device; draws `edge_resources` |
 | `05_real_footage.ipynb` | the filters on real drone footage of one car, measured by a pretrained detector (YOLO26s, VisDrone weights): start by a tap, choice of detection by a gate on $R_e$, tuning of $q$ from the detections only; hand-clicked ground truth for the errors only; draws `real_track`, `real_error` and `output/video/real_tracking.mp4`, a simulated 10 s occlusion and a cold start (conventional vs square-root filter, float32 vs float64; draws `real_occlusion_*`, `real_cold_start*`, `output/video/real_occlusion.mp4`), and checks that the detector fits the edge device. Needs `data/one_rural_car.clicks.csv`, `data/one_rural_car.detections.csv` (from `detect_video.py`) and the model (not committed) |
-| `06_visdrone_sort.ipynb` | conventional vs square-root filter, float32 vs float64, on a 7-state box model (centre, area, aspect ratio and velocities; noise matrices from the published SORT tracker) on a busy-street VisDrone2019 sequence, with detections from the same detector: after a cold start the conventional filter in float32 collapses its covariance and loses the target, the square-root filter does not; draws `visdrone_*` and `output/video/visdrone_cold_start.mp4`. Needs `visdrone_data/` and its detections (from `detect_video.py`; not committed) |
+| `06_visdrone_box_model.ipynb` | conventional vs square-root filter, float32 vs float64, on a 7-state box model (centre, area, aspect ratio and velocities; noise matrices from the published SORT tracker) on a busy-street VisDrone2019 sequence, with detections from the same detector: after a cold start the conventional filter in float32 collapses its covariance and loses the target, the square-root filter does not; draws `visdrone_*` and `output/video/visdrone_cold_start.mp4`. Needs `visdrone_data/` and its detections (from `detect_video.py`; not committed) |
 
 ## Install
 
@@ -20,7 +20,15 @@ Python 3.9+ and
 
 ```bash
 pip install -r requirements.txt     # numpy matplotlib jupyter opencv-python onnxruntime
+python setup_data.py                # model, video, VisDrone sequence, detection CSVs (not in git); about 1 min
 ```
+
+`setup_data.py` downloads the detector (`models/yolo26s_visdrone_640.onnx`, from Hugging Face) and the drone video
+`data/one_rural_car.mp4` ([Pexels](https://www.pexels.com/video/a-view-of-a-field-with-a-stream-running-through-it-20335771/)),
+reads only the sequence `uav0000317_02945_s` out of VisDrone2019-SOT-val.zip on Google Drive (about 250 MB of the 1.3 GB zip) into
+`visdrone_data/`, checks the checksums, and runs `detect_video.py` for any missing `*.detections.csv`. Notebooks
+00–04 need none of this. `05_real_footage.ipynb` also needs `data/one_rural_car.clicks.csv` (hand-clicked ground
+truth), which is in `data/`.
 
 ## Run
 
@@ -77,11 +85,10 @@ and `output/png/edge_resources.png`. It measures on the machine it runs on, not 
 is YOLO26s trained on VisDrone2019-DET (drone-view footage), community weights from
 [betty0/uav-traffic-vision](https://huggingface.co/betty0/uav-traffic-vision), run as ONNX with `onnxruntime`. We use
 the ONNX file, not the `.pt` files: a `.pt` file is a Python pickle and can run code when loaded. The VisDrone
-weights are for academic / research use only. Download the model once (38 MB, not committed):
+weights are for academic / research use only. `python setup_data.py` downloads the model (36 MB, not committed)
+and writes the detection CSVs; to run the detector by hand:
 
 ```bash
-mkdir -p models
-curl -L -o models/yolo26s_visdrone_640.onnx https://huggingface.co/betty0/uav-traffic-vision/resolve/main/yolo26s_visdrone_640.onnx
 python detect_video.py data/one_rural_car.mp4      # about 30 s on a laptop CPU
 python detect_video.py visdrone_data/sequences/uav0000317_02945_s --fps 30   # a folder of frames
 ```

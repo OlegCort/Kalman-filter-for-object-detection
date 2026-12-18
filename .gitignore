@@ -4,7 +4,7 @@ __pycache__/
 .DS_Store
 andrii-notes.ipynb
 INTERIM_REPORT_2_TODO.md
-data/
+data/*.mp4
 models/
 visdrone_data/
-visdrone_data/
+.venv/
