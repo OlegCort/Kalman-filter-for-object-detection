@@ -2,5 +2,9 @@ output/
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
-andrii-notes.txt
+andrii-notes.ipynb
 INTERIM_REPORT_2_TODO.md
+data/
+models/
+visdrone_data/
+visdrone_data/

@@ -1,3 +1,5 @@
 numpy>=1.20
 matplotlib>=3.4
 jupyter
+opencv-python
+onnxruntime
